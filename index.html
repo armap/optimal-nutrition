@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E4F3EB">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="description" content="Fonaments de nutrició òptimament saludable: macro-nutrients, micro-nutrients, anti-nutrients i recomanacions.">
 <title>Fonaments de nutrició òptimament saludable</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,17 +13,19 @@
 <style>
 :root{--ink:#17302B;--mute:#4F655E;--line:#D3E2DB;--brand:#0E7C66;--brand-d:#0A5E4D;
 --l1:#12A38A;--l2:#F0A030;--l3:#EE6C5B;--l4:#7A6AE6;--h1:#0B5D52;--h2:#3A4BB0;--h3:#8A3A86;
---top:60px;--hb:96px;--hh:var(--hb);--p:1;--fs-c:clamp(.8rem,3.7vw,1.05rem);--fs-b:clamp(1.25rem,5.4vw,1.6rem);--mp:8px;--wrap:860px;--cl:calc(var(--mp) + 8px);--cr:calc(var(--mp) + 8px);color-scheme:light}
+--top:60px;--hb:96px;--hh:var(--hb);--p:1;--fs-c:clamp(.8rem,3.7vw,1.05rem);--fs-b:clamp(1.25rem,5.4vw,1.6rem);--mp:8px;--wrap:860px;--cl:calc(var(--mp) + 8px);--cr:calc(var(--mp) + 8px);--bg:#E4F3EB;--g1:#FFE6D2;--g2:#E3DFFA;--g3:#D6EBE8;--top-bg:rgba(228,243,235,.9);--surf:#fff;--surf-hover:#EEF6F2;--surf-act:#DDF0E8;--chev:#E6F3EE;--crumb-bg:rgba(255,255,255,.95);--shadow:rgba(14,80,64,.4);--shadow2:rgba(10,40,30,.25);--scrim:rgba(8,30,24,.5);--on-brand:#fff;--tg:#1F6B2C;--tr:#A3201B;--tb:#1B4F9C;--mark:#FFE48A;--mark-ink:currentColor;--no-bg:#FBE1DE;--no-ink:#8E1B16;--yes-bg:#D9F0DF;--yes-ink:#17622A;color-scheme:light}
+:root[data-theme=dark]{--ink:#E6F0EC;--mute:#9DB3AB;--line:#2A3F38;--brand:#3DC4A5;--brand-d:#6FD9BF;--on-brand:#06201A;--l1:#2FC7A9;--l2:#F5B14B;--l3:#F2877A;--l4:#9A8CF0;--h1:#7EE0C8;--h2:#9FB0FF;--h3:#E08BDA;--bg:#0E1815;--g1:#2B1F18;--g2:#1C1B2E;--g3:#10201C;--top-bg:rgba(14,24,21,.88);--surf:#16231F;--surf-hover:#1D2D28;--surf-act:#21362F;--chev:#223730;--crumb-bg:rgba(22,35,31,.96);--shadow:rgba(0,0,0,.5);--shadow2:rgba(0,0,0,.6);--scrim:rgba(0,0,0,.6);--tg:#7FD18B;--tr:#FF8F85;--tb:#8DB8FF;--mark-ink:#17302B;--no-bg:rgba(255,120,110,.16);--no-ink:#FFB1A9;--yes-bg:rgba(110,200,130,.16);--yes-ink:#9FE3AE;color-scheme:dark;}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#E6F0EC;--mute:#9DB3AB;--line:#2A3F38;--brand:#3DC4A5;--brand-d:#6FD9BF;--on-brand:#06201A;--l1:#2FC7A9;--l2:#F5B14B;--l3:#F2877A;--l4:#9A8CF0;--h1:#7EE0C8;--h2:#9FB0FF;--h3:#E08BDA;--bg:#0E1815;--g1:#2B1F18;--g2:#1C1B2E;--g3:#10201C;--top-bg:rgba(14,24,21,.88);--surf:#16231F;--surf-hover:#1D2D28;--surf-act:#21362F;--chev:#223730;--crumb-bg:rgba(22,35,31,.96);--shadow:rgba(0,0,0,.5);--shadow2:rgba(0,0,0,.6);--scrim:rgba(0,0,0,.6);--tg:#7FD18B;--tr:#FF8F85;--tb:#8DB8FF;--mark-ink:#17302B;--no-bg:rgba(255,120,110,.16);--no-ink:#FFB1A9;--yes-bg:rgba(110,200,130,.16);--yes-ink:#9FE3AE;color-scheme:dark;}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 12px);-webkit-text-size-adjust:100%;font-size:15px}
-body{margin:0;padding-top:var(--hb);min-height:100vh;color:var(--ink);background:#E4F3EB;overflow-wrap:break-word;
+body{margin:0;padding-top:var(--hb);min-height:100vh;color:var(--ink);background:var(--bg);overflow-wrap:break-word;
 font:1rem/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
 body::before{content:"";position:fixed;inset:0;z-index:-1;
-background:radial-gradient(60rem 40rem at 100% -10%,#FFE6D2 0,transparent 60%),
-radial-gradient(50rem 40rem at -10% 110%,#E3DFFA 0,transparent 60%),linear-gradient(160deg,#E4F3EB,#D6EBE8)}
+background:radial-gradient(60rem 40rem at 100% -10%,var(--g1) 0,transparent 60%),
+radial-gradient(50rem 40rem at -10% 110%,var(--g2) 0,transparent 60%),linear-gradient(160deg,var(--bg),var(--g3))}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #E58A00;outline-offset:2px}
-.top{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--hh);background:rgba(228,243,235,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+.top{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--hh);background:var(--top-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
 border-bottom:1px solid var(--line);transition:transform .25s ease}
 .top.hide{transform:translateY(-100%)}
 .top-in{height:100%;max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;gap:8px;
@@ -31,39 +34,40 @@ padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-le
 font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:calc(var(--fs-c) + (var(--fs-b) - var(--fs-c)) * var(--p));line-height:1.1;-webkit-hyphens:manual;hyphens:manual}
 .name{container-type:inline-size}
 .btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;
-border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:.95rem}
+border:1px solid var(--line);border-radius:12px;background:var(--surf);cursor:pointer;font-size:.95rem}
 .btn:hover{border-color:var(--brand)}
 .btn.ic{width:44px;padding:0}
 #tgl[data-s=open] .i-e,#tgl[data-s=closed] .i-c{display:none}
 .layout{display:block}
-.drawer{position:fixed;z-index:50;inset:0 auto 0 0;width:min(88vw,330px);display:flex;flex-direction:column;background:#fff;
-transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 0 40px rgba(10,40,30,.25)}
+.drawer{position:fixed;z-index:50;inset:0 auto 0 0;width:min(88vw,330px);display:flex;flex-direction:column;background:var(--surf);
+transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 0 40px var(--shadow2)}
 .drawer.open{transform:none}
-.scrim{position:fixed;inset:0;z-index:40;background:rgba(8,30,24,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim{position:fixed;inset:0;z-index:40;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
 .dh{flex:none;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);
 font:700 1.15rem "Bricolage Grotesque",system-ui,sans-serif}
 .dclose{margin-left:auto}
+.dfoot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
 .toc-wrap{flex:1;min-height:0;overflow:auto;padding:8px 10px 24px;overscroll-behavior:contain}
 .toc{list-style:none;margin:0;padding:0}
 .toc a{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:10px;color:inherit;text-decoration:none;font-size:.9rem;line-height:1.35}
-.toc a:hover{background:#EEF6F2}
-.toc a[aria-current=true]{background:#DDF0E8;box-shadow:inset 3px 0 0 var(--brand)}
+.toc a:hover{background:var(--surf-hover)}
+.toc a[aria-current=true]{background:var(--surf-act);box-shadow:inset 3px 0 0 var(--brand)}
 .toc .nt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-width:0}
 .toc .n1{margin-top:8px}.toc .n1>a{font-weight:700;color:var(--h1);font-size:.95rem}
 .toc .n2>a{padding-left:30px;color:var(--h2);font-weight:600}
 .toc .n3>a{padding-left:48px;color:var(--h3);font-size:.86rem}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
-.lang button{min-width:40px;min-height:40px;padding:0 8px;border:0;background:none;cursor:pointer;font-weight:700;font-size:.8rem;letter-spacing:.03em}
-.lang button+button{border-left:1px solid var(--line)}
-.lang button[aria-pressed=true]{background:var(--brand);color:#fff}
+.lang,.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;background:var(--surf);overflow:hidden}
+.lang button,.seg button{min-width:40px;min-height:40px;padding:0 8px;border:0;background:none;cursor:pointer;font-weight:700;font-size:.8rem;letter-spacing:.03em}
+.lang button+button,.seg button+button{border-left:1px solid var(--line)}
+.lang button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--brand);color:var(--on-brand)}
 .lang-top{display:none}
 .sico svg{display:block;width:1.2em;height:1.2em}
 .nemo{flex:none;line-height:1.35}.nemo.multi{display:grid;grid-template-columns:repeat(2,auto);font-size:.7rem;line-height:1.15}
 main{max-width:var(--wrap);margin:0 auto;padding:10px var(--mp) 64px}
 .hero{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.sec{margin:0 0 10px;background:#fff;border:1px solid var(--line);border-radius:16px;
-box-shadow:0 10px 30px -18px rgba(14,80,64,.4);scroll-margin-top:calc(var(--top) + 12px)}
+.sec{margin:0 0 10px;background:var(--surf);border:1px solid var(--line);border-radius:16px;
+box-shadow:0 10px 30px -18px var(--shadow);scroll-margin-top:calc(var(--top) + 12px)}
 .sec>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 12px;list-style:none;cursor:pointer;border-radius:16px}
 .sec>summary::-webkit-details-marker{display:none}
 .sec[open]>summary{border-bottom:1px solid var(--line);border-radius:16px 16px 0 0}
@@ -72,7 +76,7 @@ box-shadow:0 10px 30px -18px rgba(14,80,64,.4);scroll-margin-top:calc(var(--top)
 .multi i{font-style:normal}
 .multi .ico svg{display:block;width:1.1em;height:1.1em}
 .ttl{flex:1;color:var(--h1);font:700 clamp(1rem,4.1vw,1.3rem)/1.25 "Bricolage Grotesque",system-ui,sans-serif;-webkit-hyphens:manual;hyphens:manual}
-.chev{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#E6F3EE}
+.chev{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--chev)}
 .chev::before{content:"";width:9px;height:9px;border-right:2.5px solid var(--brand-d);border-bottom:2.5px solid var(--brand-d);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
 .sec[open]>summary .chev::before{transform:translateY(2px) rotate(-135deg)}
 .sec-body{padding:4px 12px 16px}
@@ -92,13 +96,13 @@ box-shadow:0 10px 30px -18px rgba(14,80,64,.4);scroll-margin-top:calc(var(--top)
 .lv>li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:3px;background:var(--c)}
 .lv2>li::before{width:9px;height:9px;top:.48em}.lv3>li::before{width:8px;height:8px;top:.5em}.lv4>li::before{width:7px;height:7px;top:.53em}
 .lv>li>p{margin:.2rem 0}
-.t-g{color:#1F6B2C}.t-r{color:#A3201B}.t-b{color:#1B4F9C}
+.t-g{color:var(--tg)}.t-r{color:var(--tr)}.t-b{color:var(--tb)}
 a{color:var(--brand-d)}.sec-body a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-mark{padding:0 .15em;border-radius:3px;background:#FFE48A;color:inherit}
+mark{padding:0 .15em;border-radius:3px;background:var(--mark);color:var(--mark-ink)}
 .chip{display:inline-block;min-width:2.3em;margin-right:.5em;padding:0 .6em;border-radius:99px;text-align:center;font-size:.82rem;font-weight:700;line-height:1.5}
-.v-no .chip{background:#FBE1DE;color:#8E1B16}.v-yes .chip{background:#D9F0DF;color:#17622A}
-.crumbs{position:fixed;z-index:25;top:var(--top);left:0;right:0;display:none;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-border-bottom:1px solid var(--line);box-shadow:0 8px 18px -12px rgba(14,80,64,.45);transition:transform .25s ease}
+.v-no .chip{background:var(--no-bg);color:var(--no-ink)}.v-yes .chip{background:var(--yes-bg);color:var(--yes-ink)}
+.crumbs{position:fixed;z-index:25;top:var(--top);left:0;right:0;display:none;background:var(--crumb-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);box-shadow:0 8px 18px -12px var(--shadow);transition:transform .25s ease}
 .crumbs.on{display:block}
 body.nobar .crumbs{transform:translateY(calc(var(--top) * -1))}
 .cr{display:flex;align-items:center;gap:8px;height:30px;max-width:var(--wrap);margin:0 auto;padding:0 var(--cr) 0 var(--cl);cursor:pointer;
@@ -117,7 +121,7 @@ font:700 .82rem/1 "Bricolage Grotesque",system-ui,sans-serif}
 .top-in{padding:0 16px;display:grid;grid-template-columns:130px minmax(0,1fr) 130px}
 .layout{max-width:var(--wrap);margin:0 auto;padding:0 16px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
 .drawer{position:sticky;top:calc(var(--top) + 16px);z-index:1;width:auto;height:calc(100vh - var(--top) - 32px);margin:16px 0;transform:none;
-border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px -18px rgba(14,80,64,.4)}
+border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px -18px var(--shadow)}
 .scrim,.dclose,.menu,.lang-dr{display:none}
 .lang-top{display:inline-flex;justify-self:start}
 #tgl{justify-self:end}
@@ -141,13 +145,14 @@ main{max-width:none;margin:0;padding:16px 0 90px}
 <aside class="drawer" id="drawer" aria-label="Índex">
 <div class="dh"><span data-ui="index">Índex</span><div class="lang lang-dr" role="group" data-ui-label="lang" aria-label="Idioma"><button type="button" data-l="ca">CA</button><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div><button class="btn dclose" id="dclose" data-ui-label="closeIdx" aria-label="Tanca l'índex">✕</button></div>
 <div class="toc-wrap"><nav data-ui-label="nav" aria-label="Apartats"><ol class="toc" id="toc"></ol></nav></div>
+<div class="dfoot"><span data-ui="theme">Tema</span><div class="seg" role="group" data-ui-label="theme" aria-label="Tema"><button type="button" data-t="auto" data-ui="themeAuto">Auto</button><button type="button" data-t="light" data-ui="themeLight">Clar</button><button type="button" data-t="dark" data-ui="themeDark">Fosc</button></div></div>
 </aside>
 <main>
 <section class="hero"><h1>Fonaments de nutrició òptimament saludable</h1></section>
 </main>
 </div>
 <div class="scrim" id="scrim"></div>
-<script type="application/json" id="i18n">{"_ui": {"ca": {"title": "Fonaments de nutrició òptimament saludable", "top": "Torna a dalt de tot", "index": "Índex", "openIdx": "Obre l'índex", "closeIdx": "Tanca l'índex", "nav": "Apartats", "lang": "Idioma", "fold": "Plega-ho tot", "unfold": "Desplega-ho tot", "yes": "sí", "no": "no", "desc": "Fonaments de nutrició òptimament saludable: macro-nutrients, micro-nutrients, anti-nutrients i recomanacions."}, "es": {"title": "Fundamentos de nutrición óptimamente saludable", "top": "Volver arriba", "index": "Índice", "openIdx": "Abrir el índice", "closeIdx": "Cerrar el índice", "nav": "Apartados", "lang": "Idioma", "fold": "Plegar todo", "unfold": "Desplegar todo", "yes": "sí", "no": "no", "desc": "Fundamentos de nutrición óptimamente saludable: macro-nutrientes, micro-nutrientes, anti-nutrientes y recomendaciones."}, "en": {"title": "Fundamentals of optimally healthy nutrition", "top": "Back to top", "index": "Index", "openIdx": "Open the index", "closeIdx": "Close the index", "nav": "Sections", "lang": "Language", "fold": "Collapse all", "unfold": "Expand all", "yes": "yes", "no": "no", "desc": "Fundamentals of optimally healthy nutrition: macro-nutrients, micro-nutrients, anti-nutrients and recommendations."}}}</script>
+<script type="application/json" id="i18n">{"_ui": {"ca": {"title": "Fonaments de nutrició òptimament saludable", "top": "Torna a dalt de tot", "index": "Índex", "openIdx": "Obre l'índex", "closeIdx": "Tanca l'índex", "nav": "Apartats", "lang": "Idioma", "fold": "Plega-ho tot", "unfold": "Desplega-ho tot", "yes": "sí", "no": "no", "desc": "Fonaments de nutrició òptimament saludable: macro-nutrients, micro-nutrients, anti-nutrients i recomanacions.", "theme": "Tema", "themeAuto": "Auto", "themeLight": "Clar", "themeDark": "Fosc"}, "es": {"title": "Fundamentos de nutrición óptimamente saludable", "top": "Volver arriba", "index": "Índice", "openIdx": "Abrir el índice", "closeIdx": "Cerrar el índice", "nav": "Apartados", "lang": "Idioma", "fold": "Plegar todo", "unfold": "Desplegar todo", "yes": "sí", "no": "no", "desc": "Fundamentos de nutrición óptimamente saludable: macro-nutrientes, micro-nutrientes, anti-nutrientes y recomendaciones.", "theme": "Tema", "themeAuto": "Auto", "themeLight": "Claro", "themeDark": "Oscuro"}, "en": {"title": "Fundamentals of optimally healthy nutrition", "top": "Back to top", "index": "Index", "openIdx": "Open the index", "closeIdx": "Close the index", "nav": "Sections", "lang": "Language", "fold": "Collapse all", "unfold": "Expand all", "yes": "yes", "no": "no", "desc": "Fundamentals of optimally healthy nutrition: macro-nutrients, micro-nutrients, anti-nutrients and recommendations.", "theme": "Theme", "themeAuto": "Auto", "themeLight": "Light", "themeDark": "Dark"}}}</script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const ICONS={":yogurt:": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.4 8.6 5.9 21.2Q6.1 22.5 7.5 22.5H16.5Q17.9 22.5 18.1 21.2L20.6 8.6Z\" fill=\"#fff\" stroke=\"#8E98A8\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M4.5 12Q12 15 19.5 12L18.7 17.3Q12 19.6 5.3 17.3Z\" fill=\"#F0607A\"/><circle cx=\"12\" cy=\"15.7\" r=\"1.5\" fill=\"#fff\"/><ellipse cx=\"12\" cy=\"8.3\" rx=\"9\" ry=\"2.6\" fill=\"#E6EAF0\" stroke=\"#8E98A8\" stroke-width=\".9\"/><\/svg>", ":butter:": "<svg viewBox=\"0 2.6 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"19.4\" rx=\"10.8\" ry=\"3\" fill=\"#EEF1F5\" stroke=\"#9AA3B2\" stroke-width=\".8\"/><path d=\"M3 11.5 6.5 8H20l-3.5 3.5z\" fill=\"#FFF1A8\" stroke=\"#C99A0C\" stroke-width=\".7\" stroke-linejoin=\"round\"/><path d=\"M3 11.5h13.5V19H3z\" fill=\"#FFD23F\" stroke=\"#C99A0C\" stroke-width=\".7\" stroke-linejoin=\"round\"/><path d=\"M16.5 11.5 20 8v7.5L16.5 19z\" fill=\"#EDAE12\" stroke=\"#C99A0C\" stroke-width=\".7\" stroke-linejoin=\"round\"/><path d=\"M10 11.5V19M10 11.5 13.5 8\" stroke=\"#C99A0C\" stroke-width=\".7\" fill=\"none\" stroke-linecap=\"round\"/><\/svg>", ":kefir:": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5.5 7.6h13v12.1a2.3 2.3 0 0 1-2.3 2.3H7.8a2.3 2.3 0 0 1-2.3-2.3z\" fill=\"#EAF6FB\" stroke=\"#8E98A8\" stroke-width=\".9\"/><path d=\"M6.2 11.4h11.6v8.3a1.7 1.7 0 0 1-1.7 1.7H7.9a1.7 1.7 0 0 1-1.7-1.7z\" fill=\"#FFF6DC\"/><path d=\"M6.2 11.4q2.9-1.2 5.8 0t5.8 0v1.3H6.2z\" fill=\"#fff\"/><rect x=\"4.6\" y=\"5.7\" width=\"14.8\" height=\"2.4\" rx=\"1.1\" fill=\"#7FB6D5\" stroke=\"#5E94B5\" stroke-width=\".6\"/><path d=\"M17.4 1.7 11.9 11.6\" stroke=\"#AEB6C3\" stroke-width=\"1.7\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"11.3\" cy=\"13.9\" rx=\"1.9\" ry=\"2.6\" transform=\"rotate(28 11.3 13.9)\" fill=\"#C9D0DA\" stroke=\"#8E98A8\" stroke-width=\".6\"/><\/svg>"};let T=[],hc=0;
@@ -247,6 +252,14 @@ function saveState(){try{sessionStorage.setItem(SS,JSON.stringify({y:Math.round(
 addEventListener('pagehide',saveState);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveState()});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(st&&Array.isArray(st.o))secs.forEach(d=>{d.open=st.o.includes(d.id)});
+let theme='auto';try{const x=localStorage.getItem('theme');if(x==='light'||x==='dark')theme=x}catch(e){}
+function applyTheme(t,save){theme=t;if(t==='auto')delete root.dataset.theme;else root.dataset.theme=t;
+$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));
+const m=$('meta[name=theme-color]'),v=getComputedStyle(root).getPropertyValue('--bg').trim();if(m&&v)m.content=v;
+if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}}
+$$('.seg button').forEach(b=>b.onclick=()=>applyTheme(b.dataset.t,true));
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>applyTheme(theme));
+applyTheme(theme);
 readVars();applyLang(pick());
 if(st&&typeof st.y==='number'){let touched=false;['wheel','touchstart','keydown','mousedown'].forEach(e=>addEventListener(e,()=>{touched=true},{once:true,passive:true}));
 const go=()=>{if(touched)return;root.style.scrollBehavior='auto';scrollTo(0,st.y);root.style.scrollBehavior=''};
