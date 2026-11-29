@@ -5,7 +5,10 @@ const APP_FILES = [
   "./index.html",
   "./manifest.webmanifest",
   "./content/content.json",
-  "./icons/icon.svg"
+  "./icons/icon.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./apple-touch-icon.png"
 ].map((path) => new URL(path, BASE_URL).href);
 
 self.addEventListener("install", (event) => {
