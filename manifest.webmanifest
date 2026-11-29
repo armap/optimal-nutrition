@@ -1,0 +1,31 @@
+{
+  "id": "/optimal-nutrition/",
+  "name": "Fonaments de nutrició òptimament saludable",
+  "short_name": "Nutrició",
+  "description": "Fonaments de nutrició òptimament saludable",
+  "lang": "ca",
+  "start_url": "/optimal-nutrition/",
+  "scope": "/optimal-nutrition/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#06251A",
+  "theme_color": "#06251A",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
