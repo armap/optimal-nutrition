@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E4F3EB">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nutrició">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="description" content="Fonaments de nutrició òptimament saludable: macro-nutrients, micro-nutrients, anti-nutrients i recomanacions.">
 <title>Fonaments de nutrició òptimament saludable</title>
@@ -47,7 +52,14 @@ transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 0 40px v
 .dh{flex:none;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);
 font:700 1.15rem "Bricolage Grotesque",system-ui,sans-serif}
 .dclose{margin-left:auto}
-.dfoot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+.dfoot{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+.install-app{width:100%;justify-content:center;background:var(--surf-hover);color:var(--brand-d);font-weight:700}
+.theme-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.install-guide{width:min(92vw,440px);border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--surf);color:var(--ink);box-shadow:0 24px 80px var(--shadow2)}
+.install-guide::backdrop{background:var(--scrim);backdrop-filter:blur(3px)}
+.install-guide h2{margin:0 0 12px;color:var(--h1);font:700 1.2rem "Bricolage Grotesque",system-ui,sans-serif}
+.install-guide p{margin:0 0 18px;line-height:1.5}
+.install-guide .btn{width:100%;background:var(--brand);color:var(--on-brand);font-weight:700}
 .toc-wrap{flex:1;min-height:0;overflow:auto;padding:8px 10px 24px;overscroll-behavior:contain}
 .toc{list-style:none;margin:0;padding:0}
 .toc a{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:10px;color:inherit;text-decoration:none;font-size:.9rem;line-height:1.35}
@@ -145,14 +157,19 @@ main{max-width:none;margin:0;padding:16px 0 90px}
 <aside class="drawer" id="drawer" aria-label="Índex">
 <div class="dh"><span data-ui="index">Índex</span><div class="lang lang-dr" role="group" data-ui-label="lang" aria-label="Idioma"><button type="button" data-l="ca">CA</button><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div><button class="btn dclose" id="dclose" data-ui-label="closeIdx" aria-label="Tanca l'índex">✕</button></div>
 <div class="toc-wrap"><nav data-ui-label="nav" aria-label="Apartats"><ol class="toc" id="toc"></ol></nav></div>
-<div class="dfoot"><span data-ui="theme">Tema</span><div class="seg" role="group" data-ui-label="theme" aria-label="Tema"><button type="button" data-t="auto" data-ui="themeAuto">Auto</button><button type="button" data-t="light" data-ui="themeLight">Clar</button><button type="button" data-t="dark" data-ui="themeDark">Fosc</button></div></div>
+<div class="dfoot"><button class="btn install-app" id="installApp" type="button" data-ui="installApp">Instal·la l’app</button><div class="theme-controls"><span data-ui="theme">Tema</span><div class="seg" role="group" data-ui-label="theme" aria-label="Tema"><button type="button" data-t="auto" data-ui="themeAuto">Auto</button><button type="button" data-t="light" data-ui="themeLight">Clar</button><button type="button" data-t="dark" data-ui="themeDark">Fosc</button></div></div></div>
 </aside>
 <main>
 <section class="hero"><h1>Fonaments de nutrició òptimament saludable</h1></section>
 </main>
 </div>
 <div class="scrim" id="scrim"></div>
-<script type="application/json" id="i18n">{"_ui": {"ca": {"title": "Fonaments de nutrició òptimament saludable", "top": "Torna a dalt de tot", "index": "Índex", "openIdx": "Obre l'índex", "closeIdx": "Tanca l'índex", "nav": "Apartats", "lang": "Idioma", "fold": "Plega-ho tot", "unfold": "Desplega-ho tot", "yes": "sí", "no": "no", "desc": "Fonaments de nutrició òptimament saludable: macro-nutrients, micro-nutrients, anti-nutrients i recomanacions.", "theme": "Tema", "themeAuto": "Auto", "themeLight": "Clar", "themeDark": "Fosc"}, "es": {"title": "Fundamentos de nutrición óptimamente saludable", "top": "Volver arriba", "index": "Índice", "openIdx": "Abrir el índice", "closeIdx": "Cerrar el índice", "nav": "Apartados", "lang": "Idioma", "fold": "Plegar todo", "unfold": "Desplegar todo", "yes": "sí", "no": "no", "desc": "Fundamentos de nutrición óptimamente saludable: macro-nutrientes, micro-nutrientes, anti-nutrientes y recomendaciones.", "theme": "Tema", "themeAuto": "Auto", "themeLight": "Claro", "themeDark": "Oscuro"}, "en": {"title": "Fundamentals of optimally healthy nutrition", "top": "Back to top", "index": "Index", "openIdx": "Open the index", "closeIdx": "Close the index", "nav": "Sections", "lang": "Language", "fold": "Collapse all", "unfold": "Expand all", "yes": "yes", "no": "no", "desc": "Fundamentals of optimally healthy nutrition: macro-nutrients, micro-nutrients, anti-nutrients and recommendations.", "theme": "Theme", "themeAuto": "Auto", "themeLight": "Light", "themeDark": "Dark"}}}</script>
+<dialog class="install-guide" id="installGuide" aria-labelledby="installTitle">
+<h2 id="installTitle" data-ui="installTitle">Instal·la aquesta web com una app</h2>
+<p id="installInstructions"></p>
+<button class="btn" id="installClose" type="button" data-ui="installClose">Tancar</button>
+</dialog>
+<script type="application/json" id="i18n">{"_ui":{"ca":{"title":"Fonaments de nutrició òptimament saludable","top":"Torna a dalt de tot","index":"Índex","openIdx":"Obre l'índex","closeIdx":"Tanca l'índex","nav":"Apartats","lang":"Idioma","fold":"Plega-ho tot","unfold":"Desplega-ho tot","yes":"sí","no":"no","desc":"Fonaments de nutrició òptimament saludable: macro-nutrients, micro-nutrients, anti-nutrients i recomanacions.","theme":"Tema","themeAuto":"Auto","themeLight":"Clar","themeDark":"Fosc","installApp":"Instal·la l’app","installTitle":"Instal·la aquesta web com una app","installClose":"Tancar","installIOS":"A l’iPhone o l’iPad: obre aquesta pàgina a Safari, toca Compartir i selecciona «Afegeix a la pantalla d’inici».","installAndroid":"A Android: tria «Instal·la l’app» o «Afegeix a la pantalla d’inici» al menú del navegador.","installMac":"A Mac: a Safari, tria Fitxer > Afegeix al Dock; a Chrome o Edge, usa la icona d’instal·lació o el menú del navegador.","installOther":"Obre el menú del navegador i tria l’opció d’instal·lació o «Afegeix a la pantalla d’inici»."},"es":{"title":"Fundamentos de nutrición óptimamente saludable","top":"Volver arriba","index":"Índice","openIdx":"Abrir el índice","closeIdx":"Cerrar el índice","nav":"Apartados","lang":"Idioma","fold":"Plegar todo","unfold":"Desplegar todo","yes":"sí","no":"no","desc":"Fundamentos de nutrición óptimamente saludable: macro-nutrientes, micro-nutrientes, anti-nutrientes y recomendaciones.","theme":"Tema","themeAuto":"Auto","themeLight":"Claro","themeDark":"Oscuro","installApp":"Instalar como app","installTitle":"Instala esta web como una app","installClose":"Cerrar","installIOS":"En iPhone o iPad: abre esta página en Safari, toca Compartir y elige «Añadir a pantalla de inicio».","installAndroid":"En Android: elige «Instalar aplicación» o «Añadir a pantalla de inicio» en el menú del navegador.","installMac":"En Mac: en Safari, selecciona Archivo > Añadir al Dock; en Chrome o Edge, usa el icono de instalación o el menú del navegador.","installOther":"Abre el menú del navegador y busca «Instalar aplicación» o «Añadir a pantalla de inicio»."},"en":{"title":"Fundamentals of optimally healthy nutrition","top":"Back to top","index":"Index","openIdx":"Open the index","closeIdx":"Close the index","nav":"Sections","lang":"Language","fold":"Collapse all","unfold":"Expand all","yes":"yes","no":"no","desc":"Fundamentals of optimally healthy nutrition: macro-nutrients, micro-nutrients, anti-nutrients and recommendations.","theme":"Theme","themeAuto":"Auto","themeLight":"Light","themeDark":"Dark","installApp":"Install as app","installTitle":"Install this website as an app","installClose":"Close","installIOS":"On iPhone or iPad: open this page in Safari, tap Share, then choose “Add to Home Screen.”","installAndroid":"On Android: choose “Install app” or “Add to Home screen” from your browser’s menu.","installMac":"On Mac: in Safari, choose File > Add to Dock; in Chrome or Edge, use the install icon or browser menu.","installOther":"Open your browser menu and look for “Install app” or “Add to Home screen.”"}}}</script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const ICONS={":yogurt:": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.4 8.6 5.9 21.2Q6.1 22.5 7.5 22.5H16.5Q17.9 22.5 18.1 21.2L20.6 8.6Z\" fill=\"#fff\" stroke=\"#8E98A8\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M4.5 12Q12 15 19.5 12L18.7 17.3Q12 19.6 5.3 17.3Z\" fill=\"#F0607A\"/><circle cx=\"12\" cy=\"15.7\" r=\"1.5\" fill=\"#fff\"/><ellipse cx=\"12\" cy=\"8.3\" rx=\"9\" ry=\"2.6\" fill=\"#E6EAF0\" stroke=\"#8E98A8\" stroke-width=\".9\"/><\/svg>", ":butter:": "<svg viewBox=\"0 2.6 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"19.4\" rx=\"10.8\" ry=\"3\" fill=\"#EEF1F5\" stroke=\"#9AA3B2\" stroke-width=\".8\"/><path d=\"M3 11.5 6.5 8H20l-3.5 3.5z\" fill=\"#FFF1A8\" stroke=\"#C99A0C\" stroke-width=\".7\" stroke-linejoin=\"round\"/><path d=\"M3 11.5h13.5V19H3z\" fill=\"#FFD23F\" stroke=\"#C99A0C\" stroke-width=\".7\" stroke-linejoin=\"round\"/><path d=\"M16.5 11.5 20 8v7.5L16.5 19z\" fill=\"#EDAE12\" stroke=\"#C99A0C\" stroke-width=\".7\" stroke-linejoin=\"round\"/><path d=\"M10 11.5V19M10 11.5 13.5 8\" stroke=\"#C99A0C\" stroke-width=\".7\" fill=\"none\" stroke-linecap=\"round\"/><\/svg>", ":kefir:": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5.5 7.6h13v12.1a2.3 2.3 0 0 1-2.3 2.3H7.8a2.3 2.3 0 0 1-2.3-2.3z\" fill=\"#EAF6FB\" stroke=\"#8E98A8\" stroke-width=\".9\"/><path d=\"M6.2 11.4h11.6v8.3a1.7 1.7 0 0 1-1.7 1.7H7.9a1.7 1.7 0 0 1-1.7-1.7z\" fill=\"#FFF6DC\"/><path d=\"M6.2 11.4q2.9-1.2 5.8 0t5.8 0v1.3H6.2z\" fill=\"#fff\"/><rect x=\"4.6\" y=\"5.7\" width=\"14.8\" height=\"2.4\" rx=\"1.1\" fill=\"#7FB6D5\" stroke=\"#5E94B5\" stroke-width=\".6\"/><path d=\"M17.4 1.7 11.9 11.6\" stroke=\"#AEB6C3\" stroke-width=\"1.7\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"11.3\" cy=\"13.9\" rx=\"1.9\" ry=\"2.6\" transform=\"rotate(28 11.3 13.9)\" fill=\"#C9D0DA\" stroke=\"#8E98A8\" stroke-width=\".6\"/><\/svg>"};let T=[],hc=0;
@@ -267,6 +284,21 @@ go();addEventListener('load',go,{once:true});if(document.fonts&&document.fonts.r
 else if(location.hash)reveal(location.hash.slice(1),true);
 addEventListener('hashchange',()=>reveal(location.hash.slice(1),true));
 }
+const installButton=$('#installApp'),installGuide=$('#installGuide'),installInstructions=$('#installInstructions');
+let deferredInstall=null;
+const isInstalled=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(isInstalled)installButton.hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+addEventListener('appinstalled',()=>{deferredInstall=null;installButton.hidden=true});
+$('#installClose').onclick=()=>installGuide.close();
+installButton.onclick=async()=>{
+ if(deferredInstall){const promptEvent=deferredInstall;deferredInstall=null;await promptEvent.prompt();const result=await promptEvent.userChoice;if(result&&result.outcome==='accepted')installButton.hidden=true;return}
+ const ua=navigator.userAgent||'',key=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'installIOS':/Android/.test(ua)?'installAndroid':/Macintosh|Mac OS X/.test(ua)?'installMac':'installOther';
+ installInstructions.textContent=UI[lang][key];
+ if(typeof installGuide.showModal==='function')installGuide.showModal();else installGuide.setAttribute('open','');
+};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));
+
 boot();
 </script>
 </body>
