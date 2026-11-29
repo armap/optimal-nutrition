@@ -258,7 +258,12 @@ $('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t
 const m=$('meta[name=theme-color]'),v=getComputedStyle(root).getPropertyValue('--bg').trim();if(m&&v)m.content=v;
 if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}}
 $('.seg button').forEach(b=>b.onclick=()=>applyTheme(b.dataset.t,true));
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>applyTheme(theme));
+function followSystemTheme(){if(theme==='auto')applyTheme('auto')}
+try{const colorScheme=window.matchMedia('(prefers-color-scheme: dark)');
+if(colorScheme.addEventListener)colorScheme.addEventListener('change',followSystemTheme);
+else if(colorScheme.addListener)colorScheme.addListener(followSystemTheme)}catch(e){}
+addEventListener('pageshow',followSystemTheme);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)followSystemTheme()});
 applyTheme(theme);
 readVars();applyLang(pick());
 if(st&&typeof st.y==='number'){let touched=false;['wheel','touchstart','keydown','mousedown'].forEach(e=>addEventListener(e,()=>{touched=true},{once:true,passive:true}));
