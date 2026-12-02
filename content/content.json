@@ -2,9 +2,9 @@
   "sections": [
     {
       "icon": "⚖️",
-      "title_ca": "Equilibrar i agrupar macro-nutrients (proteïna, grassa, carbohidrats, fibra)",
-      "title_es": "Equilibrar y agrupar macro-nutrientes (proteína, grasa, carbohidratos, fibra)",
-      "title_en": "Balancing and grouping macro-nutrients (protein, fat, carbohydrates, fiber)",
+      "title_ca": "Equilibrar i agrupar macro-nutrients (proteïna, col·làgen, grassa, carbohidrats, fibra)",
+      "title_es": "Equilibrar y agrupar macro-nutrientes (proteína, colágeno, grasa, carbohidratos, fibra)",
+      "title_en": "Balancing and grouping macro-nutrients (protein, collagen, fat, carbohydrates, fiber)",
       "blocks": [
         {
           "kind": "h2",
